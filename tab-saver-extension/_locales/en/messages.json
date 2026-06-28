@@ -1,0 +1,163 @@
+{
+  "extName": {
+    "message": "Tab Saver"
+  },
+  "extDescription": {
+    "message": "Save and organize your browser tabs easily in a beautiful Bento UI."
+  },
+  "extSubtitle": {
+    "message": "\"Organized Chaos\""
+  },
+  "cardQuickSave": {
+    "message": "Quick Save"
+  },
+  "inputSessionPlaceholder": {
+    "message": "Session Name (Optional)..."
+  },
+  "btnSaveTabs": {
+    "message": "Save Open Tabs"
+  },
+  "cardStats": {
+    "message": "Stats"
+  },
+  "statOpenTabs": {
+    "message": "Open Tabs"
+  },
+  "statSavedTabs": {
+    "message": "Saved Tabs"
+  },
+  "statTopDomain": {
+    "message": "Top Domain"
+  },
+  "cardAutomation": {
+    "message": "Automation"
+  },
+  "settingDeleteConfirm": {
+    "message": "Delete Confirmation"
+  },
+  "settingDeleteConfirmDesc": {
+    "message": "Ask for confirmation"
+  },
+  "settingIgnoreEmpty": {
+    "message": "Empty Tabs"
+  },
+  "settingIgnoreEmptyDesc": {
+    "message": "Do not save new tab pages"
+  },
+  "cardExclusions": {
+    "message": "Exclusions"
+  },
+  "exclusionDesc": {
+    "message": "Exclude websites from saving:"
+  },
+  "inputExclusionPlaceholder": {
+    "message": "e.g. github.com"
+  },
+  "cardSavedSessions": {
+    "message": "Saved Sessions"
+  },
+  "btnClearAll": {
+    "message": "Clear All"
+  },
+  "cardConnect": {
+    "message": "Connect"
+  },
+  "devRole": {
+    "message": "Portfolio & Projects"
+  },
+  "emptyStateMessage": {
+    "message": "No saved sessions yet.<br/>Use the form above to save tabs."
+  },
+  "titleRename": {
+    "message": "Rename"
+  },
+  "titleOpenTabs": {
+    "message": "Open Tabs"
+  },
+  "titleOverwrite": {
+    "message": "Update with Open Tabs"
+  },
+  "titleDelete": {
+    "message": "Delete"
+  },
+  "labelTabs": {
+    "message": "tabs"
+  },
+  "toastNameUpdated": {
+    "message": "📝 Session name updated!"
+  },
+  "toastSaved": {
+    "message": "💾 Session saved!"
+  },
+  "toastDeleted": {
+    "message": "🗑️ Session deleted!"
+  },
+  "toastAllDeleted": {
+    "message": "🗑️ All sessions deleted!"
+  },
+  "toastUpdated": {
+    "message": "🔄 Updated with open tabs!"
+  },
+  "confirmDelete": {
+    "message": "Are you sure you want to permanently delete this session?"
+  },
+  "confirmClearAll": {
+    "message": "Are you sure you want to permanently delete ALL sessions?"
+  },
+  "errorDuplicateExclusion": {
+    "message": "Domain is already in exclusions!"
+  },
+  "errorInvalidExclusion": {
+    "message": "Exclusion error: Invalid domain name!"
+  },
+  "toastRestoreSuccess": {
+    "message": "✅ $count$ tabs opened!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmOverwrite": {
+    "message": "Are you sure you want to overwrite \"$name$\" session with current open tabs?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastOverwriteSuccess": {
+    "message": "✅ Updated with $count$ tabs!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastError": {
+    "message": "❌ Error occurred"
+  },
+  "toastSaveSuccess": {
+    "message": "✅ $count$ tabs saved!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastNoTabsToSave": {
+    "message": "⚠️ No tabs found to save"
+  },
+  "noExclusions": {
+    "message": "No exclusions added."
+  },
+  "toastExclusionAdded": {
+    "message": "🛡️ Domain excluded"
+  },
+  "toastExclusionDuplicate": {
+    "message": "⚠️ Already in list"
+  },
+  "saving": {
+    "message": "Saving..."
+  }
+}

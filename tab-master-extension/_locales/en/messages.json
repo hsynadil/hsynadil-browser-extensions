@@ -1,0 +1,95 @@
+{
+  "extName": {
+    "message": "Tab Master - Auto Tab Sorter"
+  },
+  "extDescription": {
+    "message": "An automated tab sorter and grouper extension with a sleek bento-grid interface inspired by hsynadil.com."
+  },
+  "extSubtitle": {
+    "message": "\"Organized Chaos\""
+  },
+  "cardQuickSort": {
+    "message": "Quick Sort"
+  },
+  "btnSortDomain": {
+    "message": "by Domain"
+  },
+  "btnSortDomainTitle": {
+    "message": "Sort tabs alphabetically by their website domains"
+  },
+  "btnSortTitle": {
+    "message": "by Title"
+  },
+  "btnSortTitleTitle": {
+    "message": "Sort tabs alphabetically by page titles"
+  },
+  "btnSortUrl": {
+    "message": "by URL"
+  },
+  "btnSortUrlTitle": {
+    "message": "Sort tabs alphabetically by full URLs"
+  },
+  "btnSortAccess": {
+    "message": "by Access"
+  },
+  "btnSortAccessTitle": {
+    "message": "Sort tabs by when you last looked at them"
+  },
+  "cardStats": {
+    "message": "Stats"
+  },
+  "statLabelTabsOpen": {
+    "message": "Tabs Open"
+  },
+  "statLabelTabGroups": {
+    "message": "Tab Groups"
+  },
+  "statLabelTopDomain": {
+    "message": "Top Domain"
+  },
+  "cardAutomation": {
+    "message": "Automation"
+  },
+  "settingAutoGroup": {
+    "message": "Auto-Group"
+  },
+  "settingAutoGroupDesc": {
+    "message": "Group tabs by domain"
+  },
+  "settingAutoSort": {
+    "message": "Auto-Sort"
+  },
+  "settingAutoSortDesc": {
+    "message": "Sort tabs as they change"
+  },
+  "settingSortMode": {
+    "message": "Sort Mode"
+  },
+  "cardSplits": {
+    "message": "Subdomain Splits"
+  },
+  "splitsDesc": {
+    "message": "Group subdomains separately for:"
+  },
+  "inputSplitPlaceholder": {
+    "message": "e.g., google.com"
+  },
+  "btnAddSplit": {
+    "message": "Add"
+  },
+  "cardConnect": {
+    "message": "Connect"
+  },
+  "devRole": {
+    "message": "Portfolio & Projects"
+  },
+  "autoGroupBlocked": {
+    "message": "Auto-Group (Blocked)"
+  },
+  "autoGroupUnsupported": {
+    "message": "Tab groups unsupported or disabled in Brave settings"
+  },
+  "noSplitRules": {
+    "message": "No split rules."
+  }
+}

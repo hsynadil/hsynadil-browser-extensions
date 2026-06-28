@@ -1,0 +1,163 @@
+{
+  "extName": {
+    "message": "Tab Saver - Sekme Kaydedici"
+  },
+  "extDescription": {
+    "message": "Harika bir Bento arayüzünde tarayıcı sekmelerinizi kolayca kaydedin ve düzenleyin."
+  },
+  "extSubtitle": {
+    "message": "\"Düzenli Kaos\""
+  },
+  "cardQuickSave": {
+    "message": "Hızlı Kaydet"
+  },
+  "inputSessionPlaceholder": {
+    "message": "Oturum Adı (İsteğe bağlı)..."
+  },
+  "btnSaveTabs": {
+    "message": "Açık Sekmeleri Kaydet"
+  },
+  "cardStats": {
+    "message": "İstatistikler"
+  },
+  "statOpenTabs": {
+    "message": "Açık Sekme"
+  },
+  "statSavedTabs": {
+    "message": "Kayıtlı Sekme"
+  },
+  "statTopDomain": {
+    "message": "En Popüler Alan Adı"
+  },
+  "cardAutomation": {
+    "message": "Otomasyon"
+  },
+  "settingDeleteConfirm": {
+    "message": "Silme Onayı"
+  },
+  "settingDeleteConfirmDesc": {
+    "message": "Silerken onay sor"
+  },
+  "settingIgnoreEmpty": {
+    "message": "Boş Sekmeler"
+  },
+  "settingIgnoreEmptyDesc": {
+    "message": "Yeni sekmeleri kaydetme"
+  },
+  "cardExclusions": {
+    "message": "İstisnalar"
+  },
+  "exclusionDesc": {
+    "message": "Hariç tutulacak alan adları:"
+  },
+  "inputExclusionPlaceholder": {
+    "message": "örn. github.com"
+  },
+  "cardSavedSessions": {
+    "message": "Kayıtlı Oturumlar"
+  },
+  "btnClearAll": {
+    "message": "Tümünü Sil"
+  },
+  "cardConnect": {
+    "message": "İletişim"
+  },
+  "devRole": {
+    "message": "Portfolyo & Projeler"
+  },
+  "emptyStateMessage": {
+    "message": "Henüz kayıtlı oturum yok.<br/>Sekmeleri kaydetmek için yukarıdaki formu kullan."
+  },
+  "titleRename": {
+    "message": "Yeniden Adlandır"
+  },
+  "titleOpenTabs": {
+    "message": "Sekmeleri Aç"
+  },
+  "titleOverwrite": {
+    "message": "Açık Sekmelerle Güncelle"
+  },
+  "titleDelete": {
+    "message": "Sil"
+  },
+  "labelTabs": {
+    "message": "sekme"
+  },
+  "toastNameUpdated": {
+    "message": "📝 Oturum adı güncellendi!"
+  },
+  "toastSaved": {
+    "message": "💾 Oturum kaydedildi!"
+  },
+  "toastDeleted": {
+    "message": "🗑️ Oturum silindi!"
+  },
+  "toastAllDeleted": {
+    "message": "🗑️ Tüm oturumlar silindi!"
+  },
+  "toastUpdated": {
+    "message": "🔄 Açık sekmelerle güncellendi!"
+  },
+  "confirmDelete": {
+    "message": "Oturumu kalıcı olarak silmek istediğinizden emin misiniz?"
+  },
+  "confirmClearAll": {
+    "message": "TÜM oturumları kalıcı olarak silmek istediğinizden emin misiniz?"
+  },
+  "errorDuplicateExclusion": {
+    "message": "Alan adı zaten istisnalarda mevcut!"
+  },
+  "errorInvalidExclusion": {
+    "message": "İstisna ekleme hatası: Geçersiz alan adı!"
+  },
+  "toastRestoreSuccess": {
+    "message": "✅ $count$ sekme açıldı!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmOverwrite": {
+    "message": "\"$name$\" oturumu güncel açık sekmelerinizle değiştirilsin mi?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastOverwriteSuccess": {
+    "message": "✅ $count$ sekme ile güncellendi!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastError": {
+    "message": "❌ Hata oluştu"
+  },
+  "toastSaveSuccess": {
+    "message": "✅ $count$ sekme kaydedildi!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastNoTabsToSave": {
+    "message": "⚠️ Kaydedilecek sekme bulunamadı"
+  },
+  "noExclusions": {
+    "message": "Hariç tutulan alan adı yok."
+  },
+  "toastExclusionAdded": {
+    "message": "🛡️ Alan adı engellendi"
+  },
+  "toastExclusionDuplicate": {
+    "message": "⚠️ Zaten listede"
+  },
+  "saving": {
+    "message": "Kaydediliyor..."
+  }
+}

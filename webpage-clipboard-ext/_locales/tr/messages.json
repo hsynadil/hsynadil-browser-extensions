@@ -1,0 +1,62 @@
+{
+  "extName": {
+    "message": "Webpage Clipboard - Sayfa Panosu"
+  },
+  "extDescription": {
+    "message": "Bento stiliyle tasarlanmış, sayfaya özel pano geçmişi tarayıcı eklentisi."
+  },
+  "cardAddClip": {
+    "message": "Öğe Ekle"
+  },
+  "inputTitlePlaceholder": {
+    "message": "Başlık (isteğe bağlı)..."
+  },
+  "btnAddContent": {
+    "message": "Pano İçeriğini Ekle"
+  },
+  "cardStats": {
+    "message": "İstatistikler"
+  },
+  "statTotalClips": {
+    "message": "Toplam Öğe"
+  },
+  "statPinnedClips": {
+    "message": "Sabitlenen"
+  },
+  "cardSavedClips": {
+    "message": "Kayıtlı Sayfa Öğeleri"
+  },
+  "cardConnect": {
+    "message": "Bağlantı"
+  },
+  "devRole": {
+    "message": "Portfolyo & Projeler"
+  },
+  "loadingWebpageInfo": {
+    "message": "Web sayfası bilgisi yükleniyor..."
+  },
+  "copiedToClipboard": {
+    "message": "Panoya kopyalandı!"
+  },
+  "systemClipboardEmpty": {
+    "message": "Sistem panosu boş!"
+  },
+  "clipboardSaved": {
+    "message": "Pano kaydedildi!"
+  },
+  "permissionDenied": {
+    "message": "Panoyu okumak için izin reddedildi."
+  },
+  "noClipsSaved": {
+    "message": "Bu sayfa için henüz kaydedilmiş pano öğesi yok."
+  },
+  "unavailablePage": {
+    "message": "Bu sayfada kullanılamaz"
+  },
+  "unsupportedSystemPage": {
+    "message": "Sayfa panosu burada kullanılamaz (örn. sistem sayfası)."
+  },
+  "editClipTitle": {
+    "message": "Öğe Başlığını Düzenle:"
+  }
+}

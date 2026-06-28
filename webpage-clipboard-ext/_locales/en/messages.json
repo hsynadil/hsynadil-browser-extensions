@@ -1,0 +1,62 @@
+{
+  "extName": {
+    "message": "Webpage Clipboard"
+  },
+  "extDescription": {
+    "message": "Page-specific clipboard history browser extension designed with Bento style."
+  },
+  "cardAddClip": {
+    "message": "Add Clip"
+  },
+  "inputTitlePlaceholder": {
+    "message": "Title (optional)..."
+  },
+  "btnAddContent": {
+    "message": "Add Clipboard Content"
+  },
+  "cardStats": {
+    "message": "Stats"
+  },
+  "statTotalClips": {
+    "message": "Total Clips"
+  },
+  "statPinnedClips": {
+    "message": "Pinned"
+  },
+  "cardSavedClips": {
+    "message": "Saved Page Clips"
+  },
+  "cardConnect": {
+    "message": "Connect"
+  },
+  "devRole": {
+    "message": "Portfolio & Projects"
+  },
+  "loadingWebpageInfo": {
+    "message": "Loading webpage info..."
+  },
+  "copiedToClipboard": {
+    "message": "Copied to clipboard!"
+  },
+  "systemClipboardEmpty": {
+    "message": "System clipboard is empty!"
+  },
+  "clipboardSaved": {
+    "message": "Clipboard saved!"
+  },
+  "permissionDenied": {
+    "message": "Permission denied to read clipboard."
+  },
+  "noClipsSaved": {
+    "message": "No clips saved for this page yet."
+  },
+  "unavailablePage": {
+    "message": "Unavailable on this page"
+  },
+  "unsupportedSystemPage": {
+    "message": "Page clipboard cannot be used here (e.g. system page)."
+  },
+  "editClipTitle": {
+    "message": "Edit Clip Title:"
+  }
+}

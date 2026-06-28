@@ -1,0 +1,95 @@
+{
+  "extName": {
+    "message": "Tab Master - Otomatik Sekme Düzenleyici"
+  },
+  "extDescription": {
+    "message": "hsynadil.com adresinden esinlenen şık bir bento ızgara arayüzüne sahip otomatik sekme sıralama ve gruplama eklentisi."
+  },
+  "extSubtitle": {
+    "message": "\"Düzenli Kaos\""
+  },
+  "cardQuickSort": {
+    "message": "Hızlı Sırala"
+  },
+  "btnSortDomain": {
+    "message": "Alan Adı"
+  },
+  "btnSortDomainTitle": {
+    "message": "Sekmeleri web sitesi alan adlarına göre alfabetik olarak sırala"
+  },
+  "btnSortTitle": {
+    "message": "Başlık"
+  },
+  "btnSortTitleTitle": {
+    "message": "Sekmeleri sayfa başlıklarına göre alfabetik olarak sırala"
+  },
+  "btnSortUrl": {
+    "message": "URL"
+  },
+  "btnSortUrlTitle": {
+    "message": "Sekmeleri tam URL'lerine göre alfabetik olarak sırala"
+  },
+  "btnSortAccess": {
+    "message": "Erişim"
+  },
+  "btnSortAccessTitle": {
+    "message": "Sekmeleri en son ne zaman incelediğinize göre sırala"
+  },
+  "cardStats": {
+    "message": "İstatistikler"
+  },
+  "statLabelTabsOpen": {
+    "message": "Açık Sekmeler"
+  },
+  "statLabelTabGroups": {
+    "message": "Sekme Grupları"
+  },
+  "statLabelTopDomain": {
+    "message": "En Çok Kullanılan Alan Adı"
+  },
+  "cardAutomation": {
+    "message": "Otomasyon"
+  },
+  "settingAutoGroup": {
+    "message": "Otomatik Grupla"
+  },
+  "settingAutoGroupDesc": {
+    "message": "Sekmeleri alan adına göre grupla"
+  },
+  "settingAutoSort": {
+    "message": "Otomatik Sırala"
+  },
+  "settingAutoSortDesc": {
+    "message": "Sekmeleri değiştikçe sırala"
+  },
+  "settingSortMode": {
+    "message": "Sıralama Modu"
+  },
+  "cardSplits": {
+    "message": "Alt Alan Adı Ayrımı"
+  },
+  "splitsDesc": {
+    "message": "Şunun için alt alan adlarını ayrı grupla:"
+  },
+  "inputSplitPlaceholder": {
+    "message": "örn. google.com"
+  },
+  "btnAddSplit": {
+    "message": "Ekle"
+  },
+  "cardConnect": {
+    "message": "Bağlantı"
+  },
+  "devRole": {
+    "message": "Portfolyo & Projeler"
+  },
+  "autoGroupBlocked": {
+    "message": "Otomatik Grupla (Engellendi)"
+  },
+  "autoGroupUnsupported": {
+    "message": "Sekme grupları desteklenmiyor veya Brave ayarlarında devre dışı"
+  },
+  "noSplitRules": {
+    "message": "Ayrım kuralı yok."
+  }
+}

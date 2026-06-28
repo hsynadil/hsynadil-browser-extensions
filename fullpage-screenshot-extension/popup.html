@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FullSnap</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">FullSnap</h1>
+      <p class="subtitle" data-i18n="extSubtitle">"Organized Pages"</p>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="bento-grid">
+
+      <!-- Card 1: Quick Capture (col-4, highlight-card) -->
+      <div class="card card-highlight col-4">
+        <div class="card-header">
+          <svg class="card-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-color);">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span class="card-title" style="color: var(--accent-color);" data-i18n="cardQuickCapture">Quick Capture</span>
+        </div>
+
+        <button id="snapBtn" class="btn active" style="width: 100%; margin-top: 4px;" data-i18n="btnFullPage">Full Page</button>
+        <button id="visibleBtn" class="btn" style="width: 100%; margin-top: 8px;" data-i18n="btnVisibleArea">Visible Area</button>
+        <button id="openLastBtn" class="btn" style="width: 100%; margin-top: 8px;" data-i18n="btnOpenLast">Open Last Captured</button>
+        <button id="docsBtn" class="btn" style="width: 100%; margin-top: 8px;" data-i18n="btnDocs">Documents</button>
+
+        <!-- Progress Display -->
+        <div id="progressWrap" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px;">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <div id="progressText" class="progress-text" data-i18n="preparing">Preparing...</div>
+        </div>
+
+        <!-- Status Indicator -->
+        <div id="status" class="status-message" style="margin-top: 8px;"></div>
+      </div>
+
+      <!-- Card 2: Stats (col-2) -->
+      <div class="card col-2">
+        <div class="card-header">
+          <svg class="card-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+          </svg>
+          <span class="card-title" data-i18n="cardStats">Stats</span>
+        </div>
+
+        <div class="stats-group" style="margin-top: 4px;">
+          <div class="stats-number" id="statsCount">0</div>
+          <div class="stats-label" data-i18n="statCaptures">CAPTURES</div>
+        </div>
+        <div class="stats-group">
+          <div class="stats-number" id="statsFormat">PNG</div>
+          <div class="stats-label" data-i18n="statFormat">FORMAT</div>
+        </div>
+        <div class="stats-group">
+          <div class="stats-number" id="statsDelay" style="color: var(--accent-color);">600ms</div>
+          <div class="stats-label" data-i18n="statDelay">DELAY</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Settings/Automation (col-3) -->
+      <div class="card col-3">
+        <div class="card-header">
+          <svg class="card-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          <span class="card-title" data-i18n="cardAutomation">Automation</span>
+        </div>
+
+        <div class="setting-row" style="margin-top: 4px;">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="settingJpeg">JPEG Format</span>
+            <span class="setting-desc" data-i18n="settingJpegDesc">Compress output</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="fmtToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row" style="margin-top: 8px;">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="settingAutoDownload">Auto Download</span>
+            <span class="setting-desc" data-i18n="settingAutoDownloadDesc">Download directly</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="downloadToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row-select" style="margin-top: 10px;">
+          <span class="setting-name" style="margin-bottom: 2px;" data-i18n="settingDelayMode">Delay Mode</span>
+          <div class="custom-select-wrapper">
+            <select id="delaySelect" class="custom-select">
+              <option value="300" data-i18n="optFast">300ms (Fast)</option>
+              <option value="600" selected data-i18n="optBalanced">600ms (Balanced)</option>
+              <option value="1000" data-i18n="optSafe">1000ms (Safe)</option>
+              <option value="1500" data-i18n="optSlow">1500ms (Slow)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Filenaming/Exclusions (col-3) -->
+      <div class="card col-3">
+        <div class="card-header">
+          <svg class="card-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span class="card-title" data-i18n="cardFilePrefix">File Prefix</span>
+        </div>
+
+        <div style="margin-top: 4px;">
+          <span class="setting-desc" style="display: block; margin-bottom: 6px;" data-i18n="prefixDesc">Filename prefix for saved images:</span>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="prefixInput" class="text-input" placeholder="örn. fullsnap" style="flex: 1;">
+            <button id="savePrefixBtn" class="btn btn-small" style="font-weight: 700;" data-i18n="btnSave">Save</button>
+          </div>
+          <span id="prefixStatus"
+            style="font-size: 9px; color: var(--text-dark); margin-top: 8px; display: block; font-family: var(--font-mono);"><span data-i18n="prefixStatus">Prefix: </span>fullsnap</span>
+        </div>
+      </div>
+
+      <!-- Card 5: Connect (styled after hsynadil.com) -->
+      <section class="card col-6">
+        <div class="card-header">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span class="card-title" data-i18n="cardConnect">Connect</span>
+        </div>
+        <div class="connect-content">
+          <div class="social-links">
+            <a href="mailto:info@hsynadil.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Email">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+            </a>
+            <a href="https://www.instagram.com/hsynadil/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="https://github.com/hsynadil" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            </a>
+          </div>
+          <div class="developer-info">
+            <span class="dev-name"><a href="https://hsynadil.com" target="_blank" rel="noopener noreferrer" class="dev-link">hsynadil.com</a></span>
+            <span class="dev-role" data-i18n="devRole">Portfolio &amp; Projects</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

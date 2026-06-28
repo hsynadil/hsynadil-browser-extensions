@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "FullSnap - Tam Sayfa Ekran Görüntüsü"
+  },
+  "extDescription": {
+    "message": "Bento tarzı seçeneklerle tam sayfa veya görünen alanın ekran görüntülerini kolayca alın."
+  },
+  "extSubtitle": {
+    "message": "\"Düzenli Sayfalar\""
+  },
+  "cardQuickCapture": {
+    "message": "Hızlı Yakalama"
+  },
+  "btnFullPage": {
+    "message": "Tam Sayfa"
+  },
+  "btnVisibleArea": {
+    "message": "Görünen Alan"
+  },
+  "btnOpenLast": {
+    "message": "Son Yakalananı Aç"
+  },
+  "btnDocs": {
+    "message": "Belgeler"
+  },
+  "preparing": {
+    "message": "Hazırlanıyor..."
+  },
+  "cardStats": {
+    "message": "İstatistikler"
+  },
+  "statCaptures": {
+    "message": "YAKALAMALAR"
+  },
+  "statFormat": {
+    "message": "FORMAT"
+  },
+  "statDelay": {
+    "message": "GECİKME"
+  },
+  "cardAutomation": {
+    "message": "Otomasyon"
+  },
+  "settingJpeg": {
+    "message": "JPEG Formatı"
+  },
+  "settingJpegDesc": {
+    "message": "Çıktıyı sıkıştır"
+  },
+  "settingAutoDownload": {
+    "message": "Otomatik İndir"
+  },
+  "settingAutoDownloadDesc": {
+    "message": "Doğrudan indir"
+  },
+  "settingDelayMode": {
+    "message": "Gecikme Modu"
+  },
+  "optFast": {
+    "message": "300ms (Hızlı)"
+  },
+  "optBalanced": {
+    "message": "600ms (Dengeli)"
+  },
+  "optSafe": {
+    "message": "1000ms (Güvenli)"
+  },
+  "optSlow": {
+    "message": "1500ms (Yavaş)"
+  },
+  "cardFilePrefix": {
+    "message": "Dosya Öneki"
+  },
+  "prefixDesc": {
+    "message": "Kaydedilen görseller için dosya adı öneki:"
+  },
+  "btnSave": {
+    "message": "Kaydet"
+  },
+  "prefixStatus": {
+    "message": "Önek: "
+  },
+  "cardConnect": {
+    "message": "İletişim"
+  },
+  "devRole": {
+    "message": "Portfolyo ve Projeler"
+  },
+  "viewerTitle": {
+    "message": "FullSnap - Görüntüleyici"
+  },
+  "btnFullSize": {
+    "message": "Tam Boyut"
+  },
+  "btnDownload": {
+    "message": "⚡ İNDİR"
+  },
+  "loadingImage": {
+    "message": "Görüntü yükleniyor..."
+  },
+  "savedMessage": {
+    "message": "Kaydedildi!"
+  },
+  "errorOccurred": {
+    "message": "Bir hata oluştu!"
+  },
+  "captureStarted": {
+    "message": "Ekran yakalanıyor..."
+  },
+  "noImageFound": {
+    "message": "Görüntü bulunamadı."
+  },
+  "fitToScreen": {
+    "message": "Görünümü Sığdır"
+  },
+  "noActiveTab": {
+    "message": "Aktif sekme bulunamadı."
+  },
+  "noSavedScreenshot": {
+    "message": "Kayıtlı ekran görüntüsü yok."
+  },
+  "started": {
+    "message": "Başlatılıyor..."
+  },
+  "savePrefixSuccess": {
+    "message": "Dosya adı öneki kaydedildi!"
+  },
+  "visibleAreaOpened": {
+    "message": "Görünen alan açıldı!"
+  },
+  "lastScreenshotOpened": {
+    "message": "Son ekran görüntüsü açıldı"
+  }
+}

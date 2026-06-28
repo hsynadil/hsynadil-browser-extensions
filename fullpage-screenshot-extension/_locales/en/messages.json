@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "FullSnap - Full Page Screenshot"
+  },
+  "extDescription": {
+    "message": "Easily capture full page or visible area screenshots with Bento style options."
+  },
+  "extSubtitle": {
+    "message": "\"Organized Pages\""
+  },
+  "cardQuickCapture": {
+    "message": "Quick Capture"
+  },
+  "btnFullPage": {
+    "message": "Full Page"
+  },
+  "btnVisibleArea": {
+    "message": "Visible Area"
+  },
+  "btnOpenLast": {
+    "message": "Open Last Captured"
+  },
+  "btnDocs": {
+    "message": "Documents"
+  },
+  "preparing": {
+    "message": "Preparing..."
+  },
+  "cardStats": {
+    "message": "Stats"
+  },
+  "statCaptures": {
+    "message": "Captures"
+  },
+  "statFormat": {
+    "message": "Format"
+  },
+  "statDelay": {
+    "message": "Delay"
+  },
+  "cardAutomation": {
+    "message": "Automation"
+  },
+  "settingJpeg": {
+    "message": "JPEG Format"
+  },
+  "settingJpegDesc": {
+    "message": "Compress output"
+  },
+  "settingAutoDownload": {
+    "message": "Auto Download"
+  },
+  "settingAutoDownloadDesc": {
+    "message": "Download directly"
+  },
+  "settingDelayMode": {
+    "message": "Delay Mode"
+  },
+  "optFast": {
+    "message": "300ms (Fast)"
+  },
+  "optBalanced": {
+    "message": "600ms (Balanced)"
+  },
+  "optSafe": {
+    "message": "1000ms (Safe)"
+  },
+  "optSlow": {
+    "message": "1500ms (Slow)"
+  },
+  "cardFilePrefix": {
+    "message": "File Prefix"
+  },
+  "prefixDesc": {
+    "message": "Filename prefix for saved images:"
+  },
+  "btnSave": {
+    "message": "Save"
+  },
+  "prefixStatus": {
+    "message": "Prefix: "
+  },
+  "cardConnect": {
+    "message": "Connect"
+  },
+  "devRole": {
+    "message": "Portfolio & Projects"
+  },
+  "viewerTitle": {
+    "message": "FullSnap - Viewer"
+  },
+  "btnFullSize": {
+    "message": "Full Size"
+  },
+  "btnDownload": {
+    "message": "⚡ DOWNLOAD"
+  },
+  "loadingImage": {
+    "message": "Loading image..."
+  },
+  "savedMessage": {
+    "message": "Saved!"
+  },
+  "errorOccurred": {
+    "message": "An error occurred!"
+  },
+  "captureStarted": {
+    "message": "Capturing..."
+  },
+  "noImageFound": {
+    "message": "No image found."
+  },
+  "fitToScreen": {
+    "message": "Fit to Screen"
+  },
+  "noActiveTab": {
+    "message": "No active tab found."
+  },
+  "noSavedScreenshot": {
+    "message": "No saved screenshot."
+  },
+  "started": {
+    "message": "Starting..."
+  },
+  "savePrefixSuccess": {
+    "message": "Filename prefix saved!"
+  },
+  "visibleAreaOpened": {
+    "message": "Visible area opened!"
+  },
+  "lastScreenshotOpened": {
+    "message": "Last screenshot opened"
+  }
+}

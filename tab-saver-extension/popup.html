@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Saver</title>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --card-bg: #0a0a0a;
+      --card-border: rgba(255, 255, 255, 0.15);
+      --accent-color: #ccff00;
+      /* Neon Lime */
+      --accent-glow: rgba(204, 255, 0, 0.15);
+      --text-main: #ffffff;
+      --text-muted: #a3a3a3;
+      --text-dark: #737373;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --danger: #ff4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 440px;
+      height: 600px;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    /* Background Canvas */
+    .bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Main Container Transition */
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      position: relative;
+      z-index: 2;
+      padding: 18px;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--card-border);
+      border-radius: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-color);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #a3a3a3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .header-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--card-border) 50%, transparent 100%);
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--accent-color);
+      transform: translateY(-2px);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      user-select: none;
+    }
+
+    .card-header svg {
+      width: 12px;
+      height: 12px;
+      stroke-width: 2px;
+      flex-shrink: 0;
+      color: var(--text-dark);
+      transition: color 0.25s ease;
+    }
+
+    .card:hover .card-header {
+      color: var(--accent-color);
+    }
+
+    .card:hover .card-header svg {
+      color: var(--accent-color);
+    }
+
+    /* Buttons */
+    .btn {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      background-color: var(--accent-glow);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Inputs & Form Fields */
+    .text-input {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    select, .dropdown-select {
+      font-family: var(--font-sans);
+      font-size: 11px;
+    }
+
+    .btn-sm {
+      font-size: 10px;
+    }
+
+    /* Toggle Switches */
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .setting-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .setting-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 70%;
+    }
+
+    .setting-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .setting-desc {
+      font-size: 9px;
+      color: var(--text-dark);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      transition: .25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 10px;
+      width: 10px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: .25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 50%;
+    }
+
+    input:checked+.slider {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(14px);
+      background-color: #000000;
+    }
+
+    /* Stats Card Styles */
+    .stat-item {
+      margin-bottom: 12px;
+    }
+
+    .stat-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      font-family: var(--font-mono);
+    }
+
+    .stat-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.5px;
+      margin-top: 1px;
+    }
+
+    #statTopDomain {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-color);
+      text-transform: lowercase;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    /* Exclusions Chip List */
+    .exclusion-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 48px;
+      overflow-y: auto;
+      margin-top: 4px;
+    }
+
+    .exclusion-list::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    .exclusion-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .exclusion-chip {
+      background: #000000;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 9px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .exclusion-chip span {
+      max-width: 65px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .exclusion-chip-remove {
+      cursor: pointer;
+      color: var(--text-dark);
+      font-weight: bold;
+      font-size: 9px;
+      transition: color 0.15s;
+    }
+
+    .exclusion-chip-remove:hover {
+      color: var(--danger);
+    }
+
+    /* Saved Sessions Container */
+    .sessions-container {
+      max-height: 160px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sessions-container::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sessions-container::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sessions-container::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 99px;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      gap: 8px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .empty-state svg {
+      width: 28px;
+      height: 28px;
+      color: var(--text-dark);
+    }
+
+    .empty-state p {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .session-card {
+      background: #000000;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .session-card:hover {
+      border-color: var(--accent-color);
+    }
+
+    .session-header {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .session-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      flex-shrink: 0;
+    }
+
+    .session-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .session-name {
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffff;
+    }
+
+    .session-meta {
+      font-size: 9px;
+      color: var(--text-dark);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .session-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-restore,
+    .btn-overwrite,
+    .btn-delete,
+    .btn-rename {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-dark);
+      transition: all 0.2s;
+      padding: 0;
+    }
+
+    .btn-restore svg,
+    .btn-overwrite svg,
+    .btn-delete svg,
+    .btn-rename svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+    }
+
+    .btn-restore:hover,
+    .btn-overwrite:hover,
+    .btn-rename:hover {
+      background: var(--accent-color);
+      color: #000000;
+      border-color: var(--accent-color);
+    }
+
+    .btn-delete:hover {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .chevron {
+      color: var(--text-dark);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chevron svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    .session-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--accent-color);
+    }
+
+    .tab-list {
+      display: none;
+      border-top: 1px solid var(--card-border);
+      max-height: 130px;
+      overflow-y: auto;
+      background: #020202;
+    }
+
+    .tab-list::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .tab-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .session-card.open .tab-list {
+      display: block;
+    }
+
+    .tab-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tab-item:last-child {
+      border-bottom: none;
+    }
+
+    .tab-item:hover {
+      background: rgba(204, 255, 0, 0.01);
+      color: #ffffff;
+    }
+
+    .tab-favicon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+
+    .tab-favicon-placeholder {
+      width: 12px;
+      height: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      flex-shrink: 0;
+    }
+
+    .tab-favicon-placeholder svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    .tab-title {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Saved Sessions Header Clear Button */
+    .clear-all {
+      font-size: 10px;
+      color: var(--text-dark);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .clear-all:hover {
+      color: var(--danger);
+    }
+
+    /* Connect / Developer Info */
+    .connect-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding-top: 2px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .social-btn:hover {
+      color: #000000;
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      transform: scale(1.1);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .developer-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+    }
+
+    .dev-name {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dev-link {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .dev-link:hover {
+      color: var(--accent-color);
+    }
+
+    .dev-role {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    /* Toast style */
+    .toast {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: var(--accent-color);
+      color: #000000;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+      z-index: 99;
+      pointer-events: none;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .animate-spin {
+      animation: spin 1s linear infinite;
+    }
+
+    /* Grid helper utilities */
+    .col-1 {
+      grid-column: span 1;
+    }
+
+    .col-2 {
+      grid-column: span 2;
+    }
+
+    .col-3 {
+      grid-column: span 3;
+    }
+
+    .col-4 {
+      grid-column: span 4;
+    }
+
+    .col-5 {
+      grid-column: span 5;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-7 {
+      grid-column: span 7;
+    }
+
+    .col-8 {
+      grid-column: span 8;
+    }
+
+    .col-9 {
+      grid-column: span 9;
+    }
+
+    .col-10 {
+      grid-column: span 10;
+    }
+
+    .col-11 {
+      grid-column: span 11;
+    }
+
+    .col-12 {
+      grid-column: span 12;
+    }
+
+    /* Entry animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <div class="container">
+    <!-- Centered Header -->
+    <div class="header">
+      <div class="title">TAB SAVER</div>
+      <div class="subtitle" data-i18n="extSubtitle">"Düzenli Kaos"</div>
+      <div class="header-line"></div>
+    </div>
+
+    <!-- Bento Grid Cards -->
+    <div class="bento-grid">
+      <!-- Card 1: Quick Save (col-8) -->
+      <div class="card col-8">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span data-i18n="cardQuickSave">Hızlı Kaydet</span>
+        </div>
+        <input type="text" id="newSessionName" placeholder="Oturum Adı (İsteğe bağlı)..." data-i18n-placeholder="inputSessionPlaceholder" class="text-input" />
+        <button id="saveBtn" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span data-i18n="btnSaveTabs">Açık Sekmeleri Kaydet</span>
+        </button>
+      </div>
+
+      <!-- Card 2: Stats (col-4) -->
+      <div class="card col-4">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span data-i18n="cardStats">İstatistikler</span>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statOpen">0</div>
+          <div class="stat-label" data-i18n="statOpenTabs">AÇIK SEKME</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTabs">0</div>
+          <div class="stat-label" data-i18n="statSavedTabs">KAYITLI SEKME</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTopDomain">–</div>
+          <div class="stat-label" data-i18n="statTopDomain">EN POPÜLER ALAN ADI</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Preferences (col-5) -->
+      <div class="card col-5">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          <span data-i18n="cardAutomation">Otomasyon</span>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name" data-i18n="settingDeleteConfirm">Silme Onayı</div>
+            <div class="setting-desc" data-i18n="settingDeleteConfirmDesc">Silerken onay sor</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="prefConfirmDelete">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name" data-i18n="settingIgnoreEmpty">Boş Sekmeler</div>
+            <div class="setting-desc" data-i18n="settingIgnoreEmptyDesc">Yeni sekmeleri kaydetme</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="prefIgnoreEmpty">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Card 4: Exclusions (col-7) -->
+      <div class="card col-7">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span data-i18n="cardExclusions">İstisnalar</span>
+        </div>
+        <div style="font-size: 9px; color: var(--text-dark); margin-bottom: 2px;" data-i18n="exclusionDesc">Hariç tutulacak alan adları:</div>
+        <div class="exclusion-input-row" style="display: flex; gap: 6px; margin-bottom: 6px; width: 100%;">
+          <input type="text" id="exclusionInput" placeholder="örn. github.com" data-i18n-placeholder="inputExclusionPlaceholder" class="text-input"
+            style="margin-bottom:0; flex:1;" />
+          <button id="addExclusionBtn" class="btn btn-sm" style="width: 27px; height: 27px; padding: 0; font-size: 14px; line-height: 1;">+</button>
+        </div>
+        <div class="exclusion-list" id="exclusionList">
+          <!-- Exclusion Chips go here -->
+        </div>
+      </div>
+
+      <!-- Card 5: Saved Sessions (col-12) -->
+      <div class="card col-12">
+        <div class="card-header"
+          style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span data-i18n="cardSavedSessions">Kayıtlı Oturumlar</span>
+          </div>
+          <button class="clear-all" id="clearAll" data-i18n="btnClearAll">Tümünü Sil</button>
+        </div>
+        <div class="sessions-container" id="sessionsList">
+          <!-- Sessions List Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Card 6: Connect (styled after hsynadil.com) -->
+      <section class="card col-12">
+        <div class="card-header">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span class="card-title" data-i18n="cardConnect">İletişim</span>
+        </div>
+        <div class="connect-content">
+          <div class="social-links">
+            <a href="mailto:info@hsynadil.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Email">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+            </a>
+            <a href="https://www.instagram.com/hsynadil/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="https://github.com/hsynadil" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            </a>
+          </div>
+          <div class="developer-info">
+            <span class="dev-name"><a href="https://hsynadil.com" target="_blank" rel="noopener noreferrer" class="dev-link">hsynadil.com</a></span>
+            <span class="dev-role" data-i18n="devRole">Portfolyo &amp; Projeler</span>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
